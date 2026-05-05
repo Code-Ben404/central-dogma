@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central Dogma Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card">
+        <h2>Central Dogma Sequence Analyzer</h2>
+        <p class="subtitle">DNA → RNA → Protein</p>
+        
+        <div class="input-group">
+            <label for="sequence">DNA Sequence (A, T, C, G)</label>
+            <textarea id="sequence" rows="4" placeholder="e.g., ATGCGTACG..."></textarea>
+        </div>
+
+        <div class="input-group checkbox-group">
+            <input type="checkbox" id="isTemplate" checked>
+            <label for="isTemplate">This is the Template Strand</label>
+            <small class="helper-text">(If unchecked, we will treat it as the coding strand and automatically generate the template for you)</small>
+        </div>
+
+        <button onclick="analyzeSequence()">Analyze Sequence</button>
+        
+        <div id="resultsBox" class="hidden">
+            <div class="result-item">
+                <label>Template Strand (DNA):</label>
+                <div id="outTemplate" class="output-text"></div>
+            </div>
+            <div class="result-item">
+                <label>Transcribed Strand (mRNA):</label>
+                <div id="outMRNA" class="output-text"></div>
+            </div>
+            <div class="result-item">
+                <label>Codons:</label>
+                <div id="outCodons" class="output-text"></div>
+            </div>
+            <div class="result-item">
+                <label>Translated Proteins:</label>
+                <div id="outProteins" class="output-text highlight"></div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
